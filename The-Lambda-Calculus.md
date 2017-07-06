@@ -1,5 +1,3 @@
-# The Lambda Calculus
-
 `tnoc.lambda` contains a number of functions for interpreting the lambda calculus devised by Alonzo Church in the 1930s. 
 Lambda calculus forms are written in a [DSL](https://en.wikipedia.org/wiki/Domain-specific_language) close to both Clojure
 and the standard notation. The following examples will demonstrate:
