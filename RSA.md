@@ -38,13 +38,13 @@ Next we can encrypt our messages using these keys.
 => (574N 568N 315N 1522N 1627N 1389N 960N 960N 1627N 609N 1527N 1009N 1009N 710N 1627N 568N 705N 1627N 219N 1009N 635N)
 ```
 
-In order to decrypt the message we need to find the inverse of the public exponent `3`.
+In order to decrypt the message we need to find the inverse of the public exponent `3` in the group ℤ*<sub>N</sub>, which consists of the integers in `{1,2,...,N-1}` that are relatively prime with `N` equipped with multiplication mod `N`.
 ```clojure
 (invert 3 1480)
 => 987
 ```
 
-Here `1480` is the product of `p-1` and `q-1`, also known as the value of `Φ(n)` - Euler's totient function.  
+Here `1480` is the product of `p-1` and `q-1`, also known as the value of `Φ(N)` - Euler's totient function.  
 Armed with the inverse let's try to recover the "I" from `574`.
 
 ```clojure
