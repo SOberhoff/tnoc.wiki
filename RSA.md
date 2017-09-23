@@ -8,7 +8,7 @@ rsa.clj contains an implementation of the famous RSA algorithm for public-key cr
 [Quantum Computing since Democritus - Chapter 8 - by Scott Aaronson](https://www.scottaaronson.com/democritus/lec8.html)  
 (Look for the section titled "Public-Key Cryptography".)
 
-And then there's of course sections 10.8.2 for the Miller-Rabin test and 15.5.1 for the RSA algorithm in The Nature of Computation itself.
+And then of course there's sections 10.8.2 for the Miller-Rabin test and 15.5.1 for the RSA algorithm in The Nature of Computation itself.
 
 # Usage
 
@@ -29,7 +29,7 @@ Then we'll also need some keys.
 ```
 
 I picked `bitsize` to be `8` because that way our public key `N` - the product of two 8 bit primes - will likely be about 16 bits large. This ensures that `N` will be larger than any of the 8 bit messages we want to encrypt which is a prerequisite for the whole procedure to work.   
-The public exponent `e = 3` is pretty much arbitrary and as Scott Aaronson points out we could use the `3` all the time and it RSA would still be fully secure for all that we know.
+The public exponent `e = 3` is pretty much arbitrary and as Scott Aaronson points out we could use the `3` all the time and RSA would still be fully secure for all that we know.
 Next we can encrypt our messages using these keys.
 
 ```clojure
