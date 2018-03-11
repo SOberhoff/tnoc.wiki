@@ -1,4 +1,4 @@
-The namespace `tnoc.primitive-recursion` allows the definition of primitive recursive functions following pages 241 and onward.
+The namespace `tnoc.primrec` allows the definition of primitive recursive functions following pages 241 and onward.
 
 There are only two built-ins - the successor function `S(x) = x + 1` and the literal `0`. We can define further primitive recursive functions using composition like so:
 
