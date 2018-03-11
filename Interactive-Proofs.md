@@ -38,15 +38,15 @@ Also, one can go through an interactive proof step-by-step by using the function
 
 ```clojure
 (interact-manually phi)
-[(A :x) 1 1 - x + x^2 true]
-:x needs an assignment.
+=> [(A :x) 1 1 - x + x^2 true]
+=> :x needs an assignment.
 3
-[(E :y) 7 3 - 11y + 6y^2 true]
-:y needs an assignment.
+=> [(E :y) 7 3 - 11y + 6y^2 true]
+=> :y needs an assignment.
 2
-[(A :z) 5 -1 + 8z - 12z^2 true]
-:z needs an assignment.
+=> [(A :z) 5 -1 + 8z - 12z^2 true]
+=> :z needs an assignment.
 5
-[(and (or :x :y :z) (or (not :x) (not :y) (not :z))) -261 nil true]
+=> [(and (or :x :y :z) (or (not :x) (not :y) (not :z))) -261 nil true]
 => nil
 ```
