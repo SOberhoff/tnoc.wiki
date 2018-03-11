@@ -36,12 +36,15 @@ If you want to play with fire you can try one of the simplifying functions.
 ```clojure
 (println-reductions-simplified `(ADD 1 1))
 0: (ADD 1 1)
-1: (fn [f x] ((fn [f x] (f x)) f (1 f x)))
-2: (fn [f x] ((fn [x] (f x)) (1 f x)))
-3: (fn [f x] (f (1 f x)))
-4: (fn [f x] (f ((fn [f x] (f x)) f x)))
-5: (fn [f x] (f ((fn [x] (f x)) x)))
-6: (fn [f x] (f (f x)))
+1: ((fn [n m f x] (n f (m f x))) 1 1)
+2: ((fn [m f x] (1 f (m f x))) 1)
+3: (fn [f x] (1 f (1 f x)))
+4: (fn [f x] ((fn [f x] (f x)) f (1 f x)))
+5: (fn [f x] ((fn [x] (f x)) (1 f x)))
+6: (fn [f x] (f (1 f x)))
+7: (fn [f x] (f ((fn [f x] (f x)) f x)))
+8: (fn [f x] (f ((fn [x] (f x)) x)))
+9: (fn [f x] (f (f x)))
 => nil
 ```
 Beware that this may cause forms that would otherwise reach normal form to diverge:
@@ -68,15 +71,15 @@ Beware that this may cause forms that would otherwise reach normal form to diver
 Church numerals can be manually converted from and to integers using `church` and `unchurch`. `unchurch` will simplify if the 
 numeral isn't in the standard form.
 ```clojure
-(normal-form `(EXP 2 4))
+(normalize `(EXP 2 4))
 => (fn [x] (2 (2 (2 (2 x)))))
 ```
 ```clojure
-(normal-form-simplified `(EXP 2 4))
+(normalize-simplified `(EXP 2 4))
 => (fn [x G__10292] (x (x (x (x (x (x (x (x (x (x (x (x (x (x (x (x G__10292)))))))))))))))))
 ```
 ```clojure
-(unchurch (normal-form-simplified `(EXP 2 4)))
+(unchurch (normalize-simplified `(EXP 2 4)))
 => 16
 ```
 (The symbol `G__10292` was introduced at some point during the interpretation to avoid a collision when substituting `x`
